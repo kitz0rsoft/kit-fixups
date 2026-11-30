@@ -751,3 +751,46 @@ pcaprub:
       assets:
       - name: pcaprub-0.13.3.gem
         prefix: https://rubygems.org/downloads/
+pdf_reader:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - pdf-reader:
+      vars:
+        versions:
+        - 2.14.1
+        homepage: https://github.com/yob/pdf-reader
+        use_ruby: ruby33
+        desc: A library for accessing the content of PDF files
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md CHANGELOG MIT-LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP="pdf_callbacks pdf_object pdf_text"
+
+
+          ruby_add_rdepend ">=dev-ruby/ascii85-1.0 <dev-ruby/ascii85-3.0
+
+          >=dev-ruby/ruby-rc4-0
+
+          >=dev-ruby/hashery-2.0 <dev-ruby/hashery-3.0
+
+          >=dev-ruby/ttfunk-0
+
+          >=dev-ruby/afm-0.2.1 <dev-ruby/afm-0.3"
+
+          '
+      assets:
+      - name: pdf-reader-2.14.1.gem
+        prefix: https://rubygems.org/downloads/
