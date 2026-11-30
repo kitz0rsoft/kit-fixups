@@ -617,3 +617,38 @@ openvas_omp:
       assets:
       - name: openvas-omp-0.0.4.gem
         prefix: https://rubygems.org/downloads/
+packetfu:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - packetfu:
+      vars:
+        versions:
+        - 2.0.0
+        homepage: https://github.com/packetfu/packetfu
+        use_ruby: ruby33
+        desc: PacketFu is a mid-level packet manipulation library.
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE.txt CONTRIBUTING.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/pcaprub-0.13.1 <dev-ruby/pcaprub-0.14.0"
+
+          '
+      assets:
+      - name: packetfu-2.0.0.gem
+        prefix: https://rubygems.org/downloads/
