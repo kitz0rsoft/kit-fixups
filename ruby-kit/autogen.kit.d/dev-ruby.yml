@@ -207,3 +207,24 @@ nessus_rest:
         assets:
           - name: "nessus_rest-0.1.6.gem"
             prefix: "https://rubygems.org/downloads/"
+
+net_ldap:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/net-ldap.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - net-ldap:
+        vars:
+          versions:
+            - "0.21.0"
+          homepage: "http://github.com/ruby-ldap/ruby-net-ldap"
+          use_ruby: ruby33
+        assets:
+          - name: "net-ldap-0.21.0.gem"
+            prefix: "https://rubygems.org/downloads/"
