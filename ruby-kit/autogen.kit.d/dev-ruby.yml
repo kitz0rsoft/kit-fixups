@@ -980,3 +980,35 @@ rasn1:
       assets:
       - name: rasn1-0.14.0.gem
         prefix: https://rubygems.org/downloads/
+rb_readline:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rb-readline:
+      vars:
+        versions:
+        - 0.5.5
+        homepage: http://github.com/ConnorAtherton/rb-readline
+        use_ruby: ruby33
+        desc: Pure-Ruby Readline Implementation
+        license: BSD
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CHANGES"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: rb-readline-0.5.5.gem
+        prefix: https://rubygems.org/downloads/
