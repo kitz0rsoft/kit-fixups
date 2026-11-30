@@ -39,3 +39,24 @@ metasploit_concern:
         assets:
           - name: "metasploit-concern-5.0.8.gem"
             prefix: "https://rubygems.org/downloads/"
+
+metasm:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/metasm.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - metasm:
+        vars:
+          versions:
+            - "1.0.6"
+          homepage: "http://metasm.cr0.org"
+          use_ruby: ruby33
+        assets:
+          - name: "metasm-1.0.6.gem"
+            prefix: "https://rubygems.org/downloads/"
