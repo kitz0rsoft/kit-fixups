@@ -1047,3 +1047,38 @@ recog:
       assets:
       - name: recog-3.1.38.gem
         prefix: https://rubygems.org/downloads/
+redcarpet:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - redcarpet:
+      vars:
+        versions:
+        - 3.6.1
+        homepage: https://github.com/vmg/redcarpet
+        use_ruby: ruby33
+        desc: Markdown that smells nice
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.markdown CHANGELOG.md CONTRIBUTING.md COPYING"
+
+          RUBY_FAKEGEM_BINWRAP="redcarpet"
+
+
+          RUBY_FAKEGEM_EXTENSIONS=( ext/redcarpet/extconf.rb )
+
+          '
+      assets:
+      - name: redcarpet-3.6.1.gem
+        prefix: https://rubygems.org/downloads/
