@@ -2153,3 +2153,38 @@ tzinfo:
       assets:
       - name: tzinfo-2.0.6.gem
         prefix: https://rubygems.org/downloads/
+tzinfo_data:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - tzinfo-data:
+      vars:
+        versions:
+        - 1.2026.6
+        homepage: https://tzinfo.github.io
+        use_ruby: ruby33
+        desc: Timezone Data for TZInfo
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CONTRIBUTING.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/tzinfo-1.0.0"
+
+          '
+      assets:
+      - name: tzinfo-data-1.2026.6.gem
+        prefix: https://rubygems.org/downloads/
