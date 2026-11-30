@@ -1,0 +1,20 @@
+metasploit_model:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/metasploit-model.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - metasploit-model:
+        vars:
+          versions:
+            - "5.0.8"
+          homepage: "https://github.com/rapid7/metasploit-model"
+          use_ruby: ruby33
+        assets:
+          - name: "metasploit-model-5.0.8.gem"
+            prefix: "https://rubygems.org/downloads/"

@@ -1,0 +1,30 @@
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=7
+
+USE_RUBY="{{ use_ruby }}"
+
+RUBY_FAKEGEM_RECIPE_TEST="none"
+RUBY_FAKEGEM_EXTRADOC="README.md CHANGELOG.md LICENSE"
+RUBY_FAKEGEM_BINWRAP=""
+RUBY_FAKEGEM_GEMSPEC="${PN}.gemspec"
+
+inherit ruby-fakegem
+
+DESCRIPTION="Metasploit Model Mixins and Validators"
+HOMEPAGE="{{ homepage }}"
+SRC_URI="{{ artefacts[0].src_uri[0] }}"
+
+KEYWORDS="*"
+LICENSE="BSD-3-Clause"
+SLOT="$(ver_cut 1-2)"
+IUSE=""
+
+ruby_add_rdepend "
+	>=dev-ruby/activemodel-7.0 <dev-ruby/activemodel-9.0
+	>=dev-ruby/activesupport-7.0 <dev-ruby/activesupport-9.0
+	>=dev-ruby/railties-7.0 <dev-ruby/railties-9.0
+	dev-ruby/bigdecimal
+	dev-ruby/drb
+	dev-ruby/mutex_m
+"
