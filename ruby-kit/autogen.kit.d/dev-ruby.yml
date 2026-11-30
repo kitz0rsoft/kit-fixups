@@ -1539,3 +1539,42 @@ rex_registry:
       assets:
       - name: rex-registry-0.1.6.gem
         prefix: https://rubygems.org/downloads/
+rex_rop_builder:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rex-rop_builder:
+      vars:
+        versions:
+        - 0.1.6
+        homepage: https://github.com/rapid7/rex-rop_builder
+        use_ruby: ruby33
+        desc: Ruby Exploitation(Rex) Library for building ROP chains.
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CODE_OF_CONDUCT.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/metasm-0
+
+          >=dev-ruby/rex-core-0
+
+          >=dev-ruby/rex-text-0"
+
+          '
+      assets:
+      - name: rex-rop_builder-0.1.6.gem
+        prefix: https://rubygems.org/downloads/
