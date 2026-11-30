@@ -144,3 +144,24 @@ metasploit_payloads_mettle:
         assets:
           - name: "metasploit_payloads-mettle-1.0.49.gem"
             prefix: "https://rubygems.org/downloads/"
+
+mqtt:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/mqtt.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - mqtt:
+        vars:
+          versions:
+            - "0.7.0"
+          homepage: "https://github.com/njh/ruby-mqtt"
+          use_ruby: ruby33
+        assets:
+          - name: "mqtt-0.7.0.gem"
+            prefix: "https://rubygems.org/downloads/"
