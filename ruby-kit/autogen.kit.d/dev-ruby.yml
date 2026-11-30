@@ -684,3 +684,35 @@ parallel:
       assets:
       - name: parallel-1.28.0.gem
         prefix: https://rubygems.org/downloads/
+patch_finder:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - patch_finder:
+      vars:
+        versions:
+        - 1.0.2
+        homepage: http://github.com/wchen-r7/patch-finder
+        use_ruby: ruby33
+        desc: Generic Patch Finder
+        license: BSD-3-clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md"
+
+          RUBY_FAKEGEM_BINWRAP="msu_finder"
+
+          '
+      assets:
+      - name: patch_finder-1.0.2.gem
+        prefix: https://rubygems.org/downloads/
