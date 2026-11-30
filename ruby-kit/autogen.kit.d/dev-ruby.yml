@@ -1202,3 +1202,42 @@ rex_bin_tools:
       assets:
       - name: rex-bin_tools-0.1.17.gem
         prefix: https://rubygems.org/downloads/
+rex_encoder:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rex-encoder:
+      vars:
+        versions:
+        - 0.1.10
+        homepage: https://github.com/rapid7/rex-encoder
+        use_ruby: ruby33
+        desc: Ruby Exploitation(Rex) library for various polymorphic encoders.
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CODE_OF_CONDUCT.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/rex-arch-0
+
+          >=dev-ruby/metasm-0
+
+          >=dev-ruby/rex-text-0"
+
+          '
+      assets:
+      - name: rex-encoder-0.1.10.gem
+        prefix: https://rubygems.org/downloads/
