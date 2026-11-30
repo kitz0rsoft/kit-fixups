@@ -1901,3 +1901,35 @@ rubyntlm:
       assets:
       - name: rubyntlm-0.6.8.gem
         prefix: https://rubygems.org/downloads/
+rubyzip:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rubyzip:
+      vars:
+        versions:
+        - 3.7.0
+        homepage: http://github.com/rubyzip/rubyzip
+        use_ruby: ruby33
+        desc: rubyzip is a ruby module for reading and writing zip files
+        license: BSD-2-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE.md Changelog.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: rubyzip-3.7.0.gem
+        prefix: https://rubygems.org/downloads/
