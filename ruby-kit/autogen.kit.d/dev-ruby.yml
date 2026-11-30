@@ -1429,3 +1429,44 @@ rex_ole:
       assets:
       - name: rex-ole-0.1.9.gem
         prefix: https://rubygems.org/downloads/
+rex_powershell:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rex-powershell:
+      vars:
+        versions:
+        - 0.1.105
+        homepage: https://github.com/rapid7/rex-powershell
+        use_ruby: ruby33
+        desc: Rex Powershell Utilities
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CODE_OF_CONDUCT.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/rex-text-0
+
+          >=dev-ruby/rex-random_identifier-0
+
+          >=dev-ruby/ruby-rc4-0
+
+          >=dev-ruby/bigdecimal-0"
+
+          '
+      assets:
+      - name: rex-powershell-0.1.105.gem
+        prefix: https://rubygems.org/downloads/
