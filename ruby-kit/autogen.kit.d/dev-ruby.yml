@@ -1821,3 +1821,48 @@ ruby_mysql:
       assets:
       - name: ruby-mysql-4.2.1.gem
         prefix: https://rubygems.org/downloads/
+ruby_smb:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - ruby_smb:
+      vars:
+        versions:
+        - 3.3.25
+        homepage: https://github.com/rapid7/ruby_smb
+        use_ruby: ruby33
+        desc: A pure Ruby implementation of the SMB Protocol Family
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md CONTRIBUTING.md LICENSE.txt"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/rubyntlm-0.6.5
+
+          >=dev-ruby/windows_error-0.1.4
+
+          >=dev-ruby/bindata-2.4.15
+
+          >=dev-ruby/rasn1-0.12
+
+          >=dev-ruby/openssl-ccm-0
+
+          >=dev-ruby/openssl-cmac-0"
+
+          '
+      assets:
+      - name: ruby_smb-3.3.25.gem
+        prefix: https://rubygems.org/downloads/
