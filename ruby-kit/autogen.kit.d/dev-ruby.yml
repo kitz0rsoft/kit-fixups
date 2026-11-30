@@ -716,3 +716,38 @@ patch_finder:
       assets:
       - name: patch_finder-1.0.2.gem
         prefix: https://rubygems.org/downloads/
+pcaprub:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - pcaprub:
+      vars:
+        versions:
+        - 0.13.3
+        homepage: https://github.com/pcaprub/pcaprub
+        use_ruby: ruby33
+        desc: libpcap bindings for ruby
+        license: LGPL-2.1
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.rdoc LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          RUBY_FAKEGEM_EXTENSIONS=( ext/pcaprub_c/extconf.rb )
+
+          '
+      assets:
+      - name: pcaprub-0.13.3.gem
+        prefix: https://rubygems.org/downloads/
