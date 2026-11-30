@@ -1687,3 +1687,38 @@ rex_struct2:
       assets:
       - name: rex-struct2-0.1.5.gem
         prefix: https://rubygems.org/downloads/
+rex_text:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rex-text:
+      vars:
+        versions:
+        - 0.2.64
+        homepage: https://github.com/rapid7/rex-text
+        use_ruby: ruby33
+        desc: Provides Text Manipulation Methods for Exploitation
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CODE_OF_CONDUCT.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/bigdecimal-0"
+
+          '
+      assets:
+      - name: rex-text-0.2.64.gem
+        prefix: https://rubygems.org/downloads/
