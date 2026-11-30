@@ -794,3 +794,35 @@ pdf_reader:
       assets:
       - name: pdf-reader-2.14.1.gem
         prefix: https://rubygems.org/downloads/
+pg:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - pg:
+      vars:
+        versions:
+        - 1.7.0
+        homepage: https://github.com/ged/ruby-pg
+        use_ruby: ruby33
+        desc: Pg is the Ruby interface to the PostgreSQL RDBMS
+        license: BSD-2-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md CHANGELOG.md LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: pg-1.7.0-x86_64-linux.gem
+        prefix: https://rubygems.org/downloads/
