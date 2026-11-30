@@ -652,3 +652,35 @@ packetfu:
       assets:
       - name: packetfu-2.0.0.gem
         prefix: https://rubygems.org/downloads/
+parallel:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - parallel:
+      vars:
+        versions:
+        - 1.28.0
+        homepage: https://github.com/grosser/parallel
+        use_ruby: ruby33
+        desc: Run any kind of code in parallel processes
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="MIT-LICENSE.txt"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: parallel-1.28.0.gem
+        prefix: https://rubygems.org/downloads/
