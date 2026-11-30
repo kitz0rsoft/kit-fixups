@@ -186,3 +186,24 @@ msgpack:
         assets:
           - name: "msgpack-1.8.7.gem"
             prefix: "https://rubygems.org/downloads/"
+
+nessus_rest:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/nessus_rest.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - nessus_rest:
+        vars:
+          versions:
+            - "0.1.6"
+          homepage: "https://github.com/kost/nessus_rest-ruby"
+          use_ruby: ruby33
+        assets:
+          - name: "nessus_rest-0.1.6.gem"
+            prefix: "https://rubygems.org/downloads/"

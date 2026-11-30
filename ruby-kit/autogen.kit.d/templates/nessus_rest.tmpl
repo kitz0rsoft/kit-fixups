@@ -1,0 +1,20 @@
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=7
+
+USE_RUBY="{{ .Values.use_ruby }}"
+
+RUBY_FAKEGEM_RECIPE_TEST="none"
+RUBY_FAKEGEM_EXTRADOC="README.md LICENSE.txt"
+RUBY_FAKEGEM_BINWRAP=""
+
+inherit ruby-fakegem
+
+DESCRIPTION="Communicate with Nessus Scanner over REST/JSON"
+HOMEPAGE="{{ .Values.homepage }}"
+SRC_URI="{{ .Values.src_uri }}"
+
+KEYWORDS="*"
+LICENSE="MIT"
+SLOT="$(ver_cut 1-2)"
+IUSE=""
