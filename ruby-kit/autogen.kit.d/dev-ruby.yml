@@ -2043,3 +2043,35 @@ sshkey:
       assets:
       - name: sshkey-3.0.0.gem
         prefix: https://rubygems.org/downloads/
+swagger_blocks:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - swagger-blocks:
+      vars:
+        versions:
+        - 3.0.0
+        homepage: https://github.com/fotinakis/swagger-blocks
+        use_ruby: ruby33
+        desc: Define and serve live-updating Swagger JSON for Ruby apps.
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: swagger-blocks-3.0.0.gem
+        prefix: https://rubygems.org/downloads/
