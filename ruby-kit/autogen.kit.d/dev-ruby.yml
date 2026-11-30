@@ -1082,3 +1082,44 @@ redcarpet:
       assets:
       - name: redcarpet-3.6.1.gem
         prefix: https://rubygems.org/downloads/
+rest_client:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rest-client:
+      vars:
+        versions:
+        - 2.1.0
+        homepage: https://github.com/rest-client/rest-client
+        use_ruby: ruby33
+        desc: Simple HTTP and REST client for Ruby
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE history.md"
+
+          RUBY_FAKEGEM_BINWRAP="restclient"
+
+
+          ruby_add_rdepend ">=dev-ruby/http-accept-1.7 <dev-ruby/http-accept-2.0
+
+          >=dev-ruby/http-cookie-1.0.2 <dev-ruby/http-cookie-2.0
+
+          >=dev-ruby/mime-types-1.16 <dev-ruby/mime-types-4.0
+
+          >=dev-ruby/netrc-0.8 <dev-ruby/netrc-1.0"
+
+          '
+      assets:
+      - name: rest-client-2.1.0.gem
+        prefix: https://rubygems.org/downloads/
