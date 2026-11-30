@@ -123,3 +123,24 @@ metasploit_data_models:
         assets:
           - name: "metasploit_data_models-6.0.20.gem"
             prefix: "https://rubygems.org/downloads/"
+
+metasploit_payloads_mettle:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/metasploit_payloads_mettle.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - metasploit_payloads-mettle:
+        vars:
+          versions:
+            - "1.0.49"
+          homepage: "http://www.metasploit.com"
+          use_ruby: ruby33
+        assets:
+          - name: "metasploit_payloads-mettle-1.0.49.gem"
+            prefix: "https://rubygems.org/downloads/"
