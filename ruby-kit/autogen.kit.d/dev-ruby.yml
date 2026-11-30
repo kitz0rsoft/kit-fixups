@@ -2220,3 +2220,38 @@ unix_crypt:
       assets:
       - name: unix-crypt-1.3.2.gem
         prefix: https://rubygems.org/downloads/
+warden:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - warden:
+      vars:
+        versions:
+        - 1.2.9
+        homepage: https://github.com/hassox/warden
+        use_ruby: ruby33
+        desc: An authentication library compatible with all Rack-based frameworks
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CHANGELOG.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/rack-2.0.9"
+
+          '
+      assets:
+      - name: warden-1.2.9.gem
+        prefix: https://rubygems.org/downloads/
