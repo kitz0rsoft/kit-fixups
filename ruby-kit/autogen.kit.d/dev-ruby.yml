@@ -896,3 +896,52 @@ rack:
       assets:
       - name: rack-3.2.8.gem
         prefix: https://rubygems.org/downloads/
+railties:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - railties:
+      vars:
+        versions:
+        - 8.1.4.1
+        homepage: https://rubyonrails.org
+        use_ruby: ruby33
+        desc: Tools for creating, working with, and running Rails applications.
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.rdoc CHANGELOG.md RDOC_MAIN.md MIT-LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP="rails"
+
+
+          ruby_add_rdepend ">=dev-ruby/activesupport-8.1.4.1 <dev-ruby/activesupport-8.1.5
+
+          >=dev-ruby/actionpack-8.1.4.1 <dev-ruby/actionpack-8.1.5
+
+          >=dev-ruby/rackup-1.0
+
+          >=dev-ruby/rake-12.2
+
+          >=dev-ruby/thor-1.2.2 <dev-ruby/thor-2.0
+
+          >=dev-ruby/zeitwerk-2.6 <dev-ruby/zeitwerk-3.0
+
+          >=dev-ruby/irb-1.13 <dev-ruby/irb-2.0
+
+          >=dev-ruby/tsort-0.2"
+
+          '
+      assets:
+      - name: railties-8.1.4.1.gem
+        prefix: https://rubygems.org/downloads/
