@@ -1722,3 +1722,38 @@ rex_text:
       assets:
       - name: rex-text-0.2.64.gem
         prefix: https://rubygems.org/downloads/
+rex_zip:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rex-zip:
+      vars:
+        versions:
+        - 0.1.6
+        homepage: https://github.com/rapid7/rex-zip
+        use_ruby: ruby33
+        desc: Rex Zip Library
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CODE_OF_CONDUCT.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/rex-text-0"
+
+          '
+      assets:
+      - name: rex-zip-0.1.6.gem
+        prefix: https://rubygems.org/downloads/
