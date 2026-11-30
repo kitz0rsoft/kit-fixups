@@ -945,3 +945,38 @@ railties:
       assets:
       - name: railties-8.1.4.1.gem
         prefix: https://rubygems.org/downloads/
+rasn1:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rasn1:
+      vars:
+        versions:
+        - 0.14.0
+        homepage: https://github.com/lemontree55/rasn1
+        use_ruby: ruby33
+        desc: Ruby ASN.1 library
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/strptime-0.2.5 <dev-ruby/strptime-0.3"
+
+          '
+      assets:
+      - name: rasn1-0.14.0.gem
+        prefix: https://rubygems.org/downloads/
