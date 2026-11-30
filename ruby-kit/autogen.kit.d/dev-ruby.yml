@@ -1866,3 +1866,38 @@ ruby_smb:
       assets:
       - name: ruby_smb-3.3.25.gem
         prefix: https://rubygems.org/downloads/
+rubyntlm:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rubyntlm:
+      vars:
+        versions:
+        - 0.6.8
+        homepage: https://github.com/winrb/rubyntlm
+        use_ruby: ruby33
+        desc: Ruby/NTLM library.
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CHANGELOG.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/base64-0"
+
+          '
+      assets:
+      - name: rubyntlm-0.6.8.gem
+        prefix: https://rubygems.org/downloads/
