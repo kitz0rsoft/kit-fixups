@@ -1655,3 +1655,35 @@ rex_sslscan:
       assets:
       - name: rex-sslscan-0.1.13.gem
         prefix: https://rubygems.org/downloads/
+rex_struct2:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rex-struct2:
+      vars:
+        versions:
+        - 0.1.5
+        homepage: https://github.com/rapid7/rex-struct2
+        use_ruby: ruby33
+        desc: Rex C-Struct Library
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CODE_OF_CONDUCT.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: rex-struct2-0.1.5.gem
+        prefix: https://rubygems.org/downloads/
