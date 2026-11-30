@@ -1933,3 +1933,48 @@ rubyzip:
       assets:
       - name: rubyzip-3.7.0.gem
         prefix: https://rubygems.org/downloads/
+sinatra:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - sinatra:
+      vars:
+        versions:
+        - 4.2.1
+        homepage: http://sinatrarb.com/
+        use_ruby: ruby33
+        desc: Classy web-development dressed in a DSL
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CONTRIBUTING.md CHANGELOG.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/logger-1.6.0
+
+          >=dev-ruby/mustermann-3.0
+
+          >=dev-ruby/rack-3.0.0
+
+          >=dev-ruby/rack-protection-4.2.1
+
+          >=dev-ruby/rack-session-2.0.0
+
+          >=dev-ruby/tilt-2.0"
+
+          '
+      assets:
+      - name: sinatra-4.2.1.gem
+        prefix: https://rubygems.org/downloads/
