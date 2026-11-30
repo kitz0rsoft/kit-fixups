@@ -478,3 +478,38 @@ nexpose:
       assets:
       - name: nexpose-7.3.0.gem
         prefix: https://rubygems.org/downloads/
+nokogiri:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - nokogiri:
+      vars:
+        versions:
+        - 1.19.7
+        homepage: https://nokogiri.org
+        use_ruby: ruby33
+        desc: Nokogiri makes it easy and painless to work with XML and HTML from Ruby.
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE.md LICENSE-DEPENDENCIES.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/racc-1.4"
+
+          '
+      assets:
+      - name: nokogiri-1.19.7-x86_64-linux-gnu.gem
+        prefix: https://rubygems.org/downloads/
