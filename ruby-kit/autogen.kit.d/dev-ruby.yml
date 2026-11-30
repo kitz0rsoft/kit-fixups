@@ -2075,3 +2075,46 @@ swagger_blocks:
       assets:
       - name: swagger-blocks-3.0.0.gem
         prefix: https://rubygems.org/downloads/
+thin:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - thin:
+      vars:
+        versions:
+        - 2.0.1
+        homepage: https://github.com/macournoyer/thin
+        use_ruby: ruby33
+        desc: A thin and fast web server
+        license: GPL-2.0-or-later
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md CHANGELOG"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          RUBY_FAKEGEM_EXTENSIONS=( ext/thin_parser/extconf.rb )
+
+
+          ruby_add_rdepend ">=dev-ruby/rack-1
+
+          >=dev-ruby/eventmachine-1.0.4
+
+          >=dev-ruby/daemons-1.0.9
+
+          >=dev-ruby/logger-0"
+
+          '
+      assets:
+      - name: thin-2.0.1.gem
+        prefix: https://rubygems.org/downloads/
