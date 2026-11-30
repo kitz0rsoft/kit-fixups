@@ -2,229 +2,378 @@ metasploit_model:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/metasploit-model.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - metasploit-model:
-        vars:
-          versions:
-            - "5.0.8"
-          homepage: "https://github.com/rapid7/metasploit-model"
-          use_ruby: ruby33
-        assets:
-          - name: "metasploit-model-5.0.8.gem"
-            prefix: "https://rubygems.org/downloads/"
-
+  - metasploit-model:
+      vars:
+        versions:
+        - 5.0.8
+        homepage: https://github.com/rapid7/metasploit-model
+        use_ruby: ruby33
+        desc: Metasploit Model Mixins and Validators
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: "RUBY_FAKEGEM_RECIPE_TEST=\"none\"\nRUBY_FAKEGEM_EXTRADOC=\"README.md\
+          \ CHANGELOG.md LICENSE\"\nRUBY_FAKEGEM_BINWRAP=\"\"\nRUBY_FAKEGEM_GEMSPEC=\"\
+          ${PN}.gemspec\"\n\nruby_add_rdepend \"\n\t>=dev-ruby/activemodel-7.0 <dev-ruby/activemodel-9.0\n\
+          \t>=dev-ruby/activesupport-7.0 <dev-ruby/activesupport-9.0\n\t>=dev-ruby/railties-7.0\
+          \ <dev-ruby/railties-9.0\n\tdev-ruby/bigdecimal\n\tdev-ruby/drb\n\tdev-ruby/mutex_m\n\
+          \""
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: metasploit-model-5.0.8.gem
+        prefix: https://rubygems.org/downloads/
 metasploit_concern:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/metasploit-concern.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - metasploit-concern:
-        vars:
-          versions:
-            - "5.0.8"
-          homepage: "https://github.com/rapid7/metasploit-concern"
-          use_ruby: ruby33
-        assets:
-          - name: "metasploit-concern-5.0.8.gem"
-            prefix: "https://rubygems.org/downloads/"
-
+  - metasploit-concern:
+      vars:
+        versions:
+        - 5.0.8
+        homepage: https://github.com/rapid7/metasploit-concern
+        use_ruby: ruby33
+        desc: Automatically include Modules from app/concerns
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: "RUBY_FAKEGEM_RECIPE_TEST=\"none\"\nRUBY_FAKEGEM_EXTRADOC=\"README.md\
+          \ LICENSE CONTRIBUTING.md\"\nRUBY_FAKEGEM_BINWRAP=\"\"\n\nruby_add_rdepend\
+          \ \"\n\t>=dev-ruby/activemodel-7.0 <dev-ruby/activemodel-9.0\n\t>=dev-ruby/activesupport-7.0\
+          \ <dev-ruby/activesupport-9.0\n\t>=dev-ruby/railties-7.0 <dev-ruby/railties-9.0\n\
+          \tdev-ruby/zeitwerk\n\tdev-ruby/drb\n\tdev-ruby/mutex_m\n\""
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: metasploit-concern-5.0.8.gem
+        prefix: https://rubygems.org/downloads/
 metasm:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/metasm.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - metasm:
-        vars:
-          versions:
-            - "1.0.6"
-          homepage: "http://metasm.cr0.org"
-          use_ruby: ruby33
-        assets:
-          - name: "metasm-1.0.6.gem"
-            prefix: "https://rubygems.org/downloads/"
+  - metasm:
+      vars:
+        versions:
+        - 1.0.6
+        homepage: http://metasm.cr0.org
+        use_ruby: ruby33
+        desc: Cross-architecture assembler, disassembler, linker, and debugger
+        license: LGPL-2.1
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
 
+          RUBY_FAKEGEM_EXTRADOC="README LICENCE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          RUBY_FAKEGEM_REQUIRE_PATHS="."
+
+          RUBY_FAKEGEM_EXTRAINSTALL="metasm.rb metasm"'
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: metasm-1.0.6.gem
+        prefix: https://rubygems.org/downloads/
 metasploit_credential:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/metasploit-credential.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - metasploit-credential:
-        vars:
-          versions:
-            - "6.0.26"
-          homepage: "https://github.com/rapid7/metasploit-credential"
-          use_ruby: ruby33
-        assets:
-          - name: "metasploit-credential-6.0.26.gem"
-            prefix: "https://rubygems.org/downloads/"
-
+  - metasploit-credential:
+      vars:
+        versions:
+        - 6.0.26
+        homepage: https://github.com/rapid7/metasploit-credential
+        use_ruby: ruby33
+        desc: Credential models for metasploit-framework and Metasploit Pro
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: "RUBY_FAKEGEM_RECIPE_TEST=\"none\"\nRUBY_FAKEGEM_EXTRADOC=\"README.md\
+          \ LICENSE CONTRIBUTING.md\"\nRUBY_FAKEGEM_BINWRAP=\"\"\nRUBY_FAKEGEM_REQUIRE_PATHS=\"\
+          app/models app/validators\"\nRUBY_FAKEGEM_EXTRAINSTALL=\"app/models app/validators\"\
+          \n\nruby_add_rdepend \"\n\tdev-ruby/metasploit-concern\n\t>=dev-ruby/metasploit_data_models-5.0.0\n\
+          \tdev-ruby/metasploit-model\n\tdev-ruby/railties\n\tdev-ruby/rubyntlm\n\t\
+          >=dev-ruby/rubyzip-3.1.1 <dev-ruby/rubyzip-4.0\n\tdev-ruby/rex-socket\n\t\
+          dev-ruby/net-ssh\n\tdev-ruby/pg\n\tdev-ruby/bigdecimal\n\tdev-ruby/csv\n\
+          \tdev-ruby/drb\n\tdev-ruby/mutex_m\n\""
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: metasploit-credential-6.0.26.gem
+        prefix: https://rubygems.org/downloads/
 metasploit_payloads:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/metasploit-payloads.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - metasploit-payloads:
-        vars:
-          versions:
-            - "2.0.257"
-          homepage: "http://www.metasploit.com"
-          use_ruby: ruby33
-        assets:
-          - name: "metasploit-payloads-2.0.257.gem"
-            prefix: "https://rubygems.org/downloads/"
+  - metasploit-payloads:
+      vars:
+        versions:
+        - 2.0.257
+        homepage: http://www.metasploit.com
+        use_ruby: ruby33
+        desc: Compiled binaries for Metasploit Meterpreter
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
 
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          RUBY_FAKEGEM_EXTRAINSTALL="data manifest manifest.uuid"'
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: metasploit-payloads-2.0.257.gem
+        prefix: https://rubygems.org/downloads/
 metasploit_data_models:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/metasploit_data_models.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - metasploit_data_models:
-        vars:
-          versions:
-            - "6.0.20"
-          homepage: "https://github.com/rapid7/metasploit_data_models"
-          use_ruby: ruby33
-        assets:
-          - name: "metasploit_data_models-6.0.20.gem"
-            prefix: "https://rubygems.org/downloads/"
-
+  - metasploit_data_models:
+      vars:
+        versions:
+        - 6.0.20
+        homepage: https://github.com/rapid7/metasploit_data_models
+        use_ruby: ruby33
+        desc: Database code for MSF and Metasploit Pro
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: "RUBY_FAKEGEM_RECIPE_TEST=\"none\"\nRUBY_FAKEGEM_EXTRADOC=\"README.md\
+          \ CHANGELOG.md LICENSE\"\nRUBY_FAKEGEM_BINWRAP=\"\"\nRUBY_FAKEGEM_REQUIRE_PATHS=\"\
+          app/models\"\nRUBY_FAKEGEM_EXTRAINSTALL=\"app/models\"\n\nruby_add_rdepend\
+          \ \"\n\t>=dev-ruby/activerecord-7.0 <dev-ruby/activerecord-9.0\n\t>=dev-ruby/activesupport-7.0\
+          \ <dev-ruby/activesupport-9.0\n\tdev-ruby/metasploit-concern\n\t>=dev-ruby/metasploit-model-5.0.4\n\
+          \t>=dev-ruby/railties-7.0 <dev-ruby/railties-9.0\n\tdev-ruby/webrick\n\t\
+          dev-ruby/recog\n\tdev-ruby/arel-helpers\n\tdev-ruby/bigdecimal\n\tdev-ruby/drb\n\
+          \tdev-ruby/mutex_m\n\tdev-ruby/pg\n\""
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: metasploit_data_models-6.0.20.gem
+        prefix: https://rubygems.org/downloads/
 metasploit_payloads_mettle:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/metasploit_payloads_mettle.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - metasploit_payloads-mettle:
-        vars:
-          versions:
-            - "1.0.49"
-          homepage: "http://www.metasploit.com"
-          use_ruby: ruby33
-        assets:
-          - name: "metasploit_payloads-mettle-1.0.49.gem"
-            prefix: "https://rubygems.org/downloads/"
+  - metasploit_payloads-mettle:
+      vars:
+        versions:
+        - 1.0.49
+        homepage: http://www.metasploit.com
+        use_ruby: ruby33
+        desc: Compiled binaries for Metasploit Mettle
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
 
+          RUBY_FAKEGEM_BINWRAP=""
+
+          RUBY_FAKEGEM_EXTRAINSTALL="build"'
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: metasploit_payloads-mettle-1.0.49.gem
+        prefix: https://rubygems.org/downloads/
 mqtt:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/mqtt.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - mqtt:
-        vars:
-          versions:
-            - "0.7.0"
-          homepage: "https://github.com/njh/ruby-mqtt"
-          use_ruby: ruby33
-        assets:
-          - name: "mqtt-0.7.0.gem"
-            prefix: "https://rubygems.org/downloads/"
+  - mqtt:
+      vars:
+        versions:
+        - 0.7.0
+        homepage: https://github.com/njh/ruby-mqtt
+        use_ruby: ruby33
+        desc: Implementation of the MQTT protocol
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
 
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE.md NEWS.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend "dev-ruby/logger"'
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: mqtt-0.7.0.gem
+        prefix: https://rubygems.org/downloads/
 msgpack:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/msgpack.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - msgpack:
-        vars:
-          versions:
-            - "1.8.7"
-          homepage: "https://msgpack.org/"
-          use_ruby: ruby33
-        assets:
-          - name: "msgpack-1.8.7.gem"
-            prefix: "https://rubygems.org/downloads/"
+  - msgpack:
+      vars:
+        versions:
+        - 1.8.7
+        homepage: https://msgpack.org/
+        use_ruby: ruby33
+        desc: MessagePack, a binary-based efficient data interchange format
+        license: Apache-2.0
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
 
+          RUBY_FAKEGEM_EXTRADOC="README.md ChangeLog LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          RUBY_FAKEGEM_EXTENSIONS=( ext/msgpack/extconf.rb )'
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: msgpack-1.8.7.gem
+        prefix: https://rubygems.org/downloads/
 nessus_rest:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/nessus_rest.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - nessus_rest:
-        vars:
-          versions:
-            - "0.1.6"
-          homepage: "https://github.com/kost/nessus_rest-ruby"
-          use_ruby: ruby33
-        assets:
-          - name: "nessus_rest-0.1.6.gem"
-            prefix: "https://rubygems.org/downloads/"
+  - nessus_rest:
+      vars:
+        versions:
+        - 0.1.6
+        homepage: https://github.com/kost/nessus_rest-ruby
+        use_ruby: ruby33
+        desc: Communicate with Nessus Scanner over REST/JSON
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
 
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE.txt"
+
+          RUBY_FAKEGEM_BINWRAP=""'
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: nessus_rest-0.1.6.gem
+        prefix: https://rubygems.org/downloads/
 net_ldap:
   generator: builtin-noop
   template:
     engine: helm
-
   defaults:
     category: dev-ruby
-    template: templates/net-ldap.tmpl
+    template: templates/simple.tmpl
     use_ruby: ruby33
-
   packages:
-    - net-ldap:
-        vars:
-          versions:
-            - "0.21.0"
-          homepage: "http://github.com/ruby-ldap/ruby-net-ldap"
-          use_ruby: ruby33
-        assets:
-          - name: "net-ldap-0.21.0.gem"
-            prefix: "https://rubygems.org/downloads/"
+  - net-ldap:
+      vars:
+        versions:
+        - 0.21.0
+        homepage: http://github.com/ruby-ldap/ruby-net-ldap
+        use_ruby: ruby33
+        desc: Net::LDAP client for Ruby
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: "RUBY_FAKEGEM_RECIPE_TEST=\"none\"\nRUBY_FAKEGEM_EXTRADOC=\"README.rdoc\
+          \ License.rdoc History.rdoc Contributors.rdoc Hacking.rdoc\"\nRUBY_FAKEGEM_BINWRAP=\"\
+          \"\n\nruby_add_rdepend \"\n\tdev-ruby/base64\n\tdev-ruby/ostruct\n\""
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: net-ldap-0.21.0.gem
+        prefix: https://rubygems.org/downloads/
+net_sftp:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - net-sftp:
+      vars:
+        versions:
+        - 4.1.1
+        homepage: https://github.com/net-ssh/net-sftp
+        use_ruby: ruby33
+        desc: Pure Ruby SFTP client protocol implementation
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.rdoc LICENSE.txt CHANGES.txt"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/net-ssh-5.0.0 <dev-ruby/net-ssh-9.0.0"'
+        extra_envs:
+        - USE_RUBY="ruby33"
+      assets:
+      - name: net-sftp-4.1.1.gem
+        prefix: https://rubygems.org/downloads/
