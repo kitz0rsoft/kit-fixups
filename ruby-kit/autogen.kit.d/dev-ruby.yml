@@ -60,3 +60,24 @@ metasm:
         assets:
           - name: "metasm-1.0.6.gem"
             prefix: "https://rubygems.org/downloads/"
+
+metasploit_credential:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/metasploit-credential.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - metasploit-credential:
+        vars:
+          versions:
+            - "6.0.26"
+          homepage: "https://github.com/rapid7/metasploit-credential"
+          use_ruby: ruby33
+        assets:
+          - name: "metasploit-credential-6.0.26.gem"
+            prefix: "https://rubygems.org/downloads/"
