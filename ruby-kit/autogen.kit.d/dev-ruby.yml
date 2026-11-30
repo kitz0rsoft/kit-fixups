@@ -412,3 +412,37 @@ net_ssh:
       assets:
       - name: net-ssh-7.3.8.gem
         prefix: https://rubygems.org/downloads/
+network_interface:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - network_interface:
+      vars:
+        versions:
+        - 0.0.4
+        homepage: https://github.com/rapid7/network_interface
+        use_ruby: ruby33
+        desc: A cross platform gem to help get network interface information
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          RUBY_FAKEGEM_EXTENSIONS=( ext/network_interface_ext/extconf.rb )
+
+          '
+      assets:
+      - name: network_interface-0.0.4.gem
+        prefix: https://rubygems.org/downloads/
