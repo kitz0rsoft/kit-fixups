@@ -18,3 +18,24 @@ metasploit_model:
         assets:
           - name: "metasploit-model-5.0.8.gem"
             prefix: "https://rubygems.org/downloads/"
+
+metasploit_concern:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/metasploit-concern.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - metasploit-concern:
+        vars:
+          versions:
+            - "5.0.8"
+          homepage: "https://github.com/rapid7/metasploit-concern"
+          use_ruby: ruby33
+        assets:
+          - name: "metasploit-concern-5.0.8.gem"
+            prefix: "https://rubygems.org/downloads/"

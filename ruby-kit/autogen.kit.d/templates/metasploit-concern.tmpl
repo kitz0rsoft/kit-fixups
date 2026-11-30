@@ -1,0 +1,29 @@
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=7
+
+USE_RUBY="{{ .Values.use_ruby }}"
+
+RUBY_FAKEGEM_RECIPE_TEST="none"
+RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CONTRIBUTING.md"
+RUBY_FAKEGEM_BINWRAP=""
+
+inherit ruby-fakegem
+
+DESCRIPTION="Automatically include Modules from app/concerns"
+HOMEPAGE="{{ .Values.homepage }}"
+SRC_URI="{{ .Values.src_uri }}"
+
+KEYWORDS="*"
+LICENSE="BSD-3-Clause"
+SLOT="$(ver_cut 1-2)"
+IUSE=""
+
+ruby_add_rdepend "
+	>=dev-ruby/activemodel-7.0 <dev-ruby/activemodel-9.0
+	>=dev-ruby/activesupport-7.0 <dev-ruby/activesupport-9.0
+	>=dev-ruby/railties-7.0 <dev-ruby/railties-9.0
+	dev-ruby/zeitwerk
+	dev-ruby/drb
+	dev-ruby/mutex_m
+"
