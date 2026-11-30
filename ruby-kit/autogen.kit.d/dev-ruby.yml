@@ -1470,3 +1470,40 @@ rex_powershell:
       assets:
       - name: rex-powershell-0.1.105.gem
         prefix: https://rubygems.org/downloads/
+rex_random_identifier:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rex-random_identifier:
+      vars:
+        versions:
+        - 0.1.21
+        homepage: https://github.com/rapid7/rex-random_identifier
+        use_ruby: ruby33
+        desc: Random Identifier Generator
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CODE_OF_CONDUCT.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/rex-text-0
+
+          >=dev-ruby/bigdecimal-0"
+
+          '
+      assets:
+      - name: rex-random_identifier-0.1.21.gem
+        prefix: https://rubygems.org/downloads/
