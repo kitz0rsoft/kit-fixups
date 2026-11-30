@@ -102,3 +102,24 @@ metasploit_payloads:
         assets:
           - name: "metasploit-payloads-2.0.257.gem"
             prefix: "https://rubygems.org/downloads/"
+
+metasploit_data_models:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/metasploit_data_models.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - metasploit_data_models:
+        vars:
+          versions:
+            - "6.0.20"
+          homepage: "https://github.com/rapid7/metasploit_data_models"
+          use_ruby: ruby33
+        assets:
+          - name: "metasploit_data_models-6.0.20.gem"
+            prefix: "https://rubygems.org/downloads/"
