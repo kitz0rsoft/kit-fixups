@@ -864,3 +864,35 @@ puma:
       assets:
       - name: puma-8.0.2.gem
         prefix: https://rubygems.org/downloads/
+rack:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rack:
+      vars:
+        versions:
+        - 3.2.8
+        homepage: https://github.com/rack/rack
+        use_ruby: ruby33
+        desc: A modular Ruby webserver interface.
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md CHANGELOG.md CONTRIBUTING.md MIT-LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: rack-3.2.8.gem
+        prefix: https://rubygems.org/downloads/
