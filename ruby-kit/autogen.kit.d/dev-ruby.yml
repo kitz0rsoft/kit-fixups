@@ -2118,3 +2118,38 @@ thin:
       assets:
       - name: thin-2.0.1.gem
         prefix: https://rubygems.org/downloads/
+tzinfo:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - tzinfo:
+      vars:
+        versions:
+        - 2.0.6
+        homepage: https://tzinfo.github.io
+        use_ruby: ruby33
+        desc: Time Zone Library
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CHANGES.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/concurrent-ruby-1.0"
+
+          '
+      assets:
+      - name: tzinfo-2.0.6.gem
+        prefix: https://rubygems.org/downloads/
