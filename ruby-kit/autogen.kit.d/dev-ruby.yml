@@ -1615,3 +1615,43 @@ rex_socket:
       assets:
       - name: rex-socket-0.1.71.gem
         prefix: https://rubygems.org/downloads/
+rex_sslscan:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rex-sslscan:
+      vars:
+        versions:
+        - 0.1.13
+        homepage: https://github.com/rapid7/rex-sslscan
+        use_ruby: ruby33
+        desc: Ruby Exploitation(REX) Library for scanning the SSL/TLS capabilities
+          of a server
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CODE_OF_CONDUCT.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/rex-core-0
+
+          >=dev-ruby/rex-text-0
+
+          >=dev-ruby/rex-socket-0"
+
+          '
+      assets:
+      - name: rex-sslscan-0.1.13.gem
+        prefix: https://rubygems.org/downloads/
