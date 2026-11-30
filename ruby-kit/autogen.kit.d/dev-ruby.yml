@@ -446,3 +446,35 @@ network_interface:
       assets:
       - name: network_interface-0.0.4.gem
         prefix: https://rubygems.org/downloads/
+nexpose:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - nexpose:
+      vars:
+        versions:
+        - 7.3.0
+        homepage: https://github.com/rapid7/nexpose-client
+        use_ruby: ruby33
+        desc: Ruby API for Rapid7 Nexpose
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.markdown COPYING CHANGELOG.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: nexpose-7.3.0.gem
+        prefix: https://rubygems.org/downloads/
