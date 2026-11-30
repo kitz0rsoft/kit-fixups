@@ -1012,3 +1012,38 @@ rb_readline:
       assets:
       - name: rb-readline-0.5.5.gem
         prefix: https://rubygems.org/downloads/
+recog:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - recog:
+      vars:
+        versions:
+        - 3.1.38
+        homepage: https://www.github.com/rapid7/recog-ruby
+        use_ruby: ruby33
+        desc: Network service fingerprint database, classes, and utilities
+        license: BSD-2-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE COPYING"
+
+          RUBY_FAKEGEM_BINWRAP="recog_match"
+
+
+          ruby_add_rdepend ">=dev-ruby/nokogiri-0"
+
+          '
+      assets:
+      - name: recog-3.1.38.gem
+        prefix: https://rubygems.org/downloads/
