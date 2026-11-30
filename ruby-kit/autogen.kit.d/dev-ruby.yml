@@ -2287,3 +2287,35 @@ win32api:
       assets:
       - name: win32api-0.1.0.gem
         prefix: https://rubygems.org/downloads/
+windows_error:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - windows_error:
+      vars:
+        versions:
+        - 0.1.6
+        homepage: https://github.com/rapid7/windows_error
+        use_ruby: ruby33
+        desc: Provides a way to look up Windows NTSTATUS and Win32 Error Codes
+        license: BSD
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md CONTRIBUTING.md LICENSE.txt"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: windows_error-0.1.6.gem
+        prefix: https://rubygems.org/downloads/
