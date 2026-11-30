@@ -377,3 +377,38 @@ net_sftp:
       assets:
       - name: net-sftp-4.1.1.gem
         prefix: https://rubygems.org/downloads/
+net_ssh:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - net-ssh:
+      vars:
+        versions:
+        - 7.3.8
+        homepage: https://github.com/net-ssh/net-ssh
+        use_ruby: ruby33
+        desc: 'Net::SSH: a pure-Ruby implementation of the SSH2 client protocol.'
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE.txt CHANGES.txt THANKS.txt"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend "dev-ruby/logger"
+
+          '
+      assets:
+      - name: net-ssh-7.3.8.gem
+        prefix: https://rubygems.org/downloads/
