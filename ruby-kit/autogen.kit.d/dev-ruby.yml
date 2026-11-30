@@ -81,3 +81,24 @@ metasploit_credential:
         assets:
           - name: "metasploit-credential-6.0.26.gem"
             prefix: "https://rubygems.org/downloads/"
+
+metasploit_payloads:
+  generator: builtin-noop
+  template:
+    engine: helm
+
+  defaults:
+    category: dev-ruby
+    template: templates/metasploit-payloads.tmpl
+    use_ruby: ruby33
+
+  packages:
+    - metasploit-payloads:
+        vars:
+          versions:
+            - "2.0.257"
+          homepage: "http://www.metasploit.com"
+          use_ruby: ruby33
+        assets:
+          - name: "metasploit-payloads-2.0.257.gem"
+            prefix: "https://rubygems.org/downloads/"
