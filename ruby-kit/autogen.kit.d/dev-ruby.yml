@@ -2011,3 +2011,35 @@ sqlite3:
       assets:
       - name: sqlite3-2.10.2-x86_64-linux-gnu.gem
         prefix: https://rubygems.org/downloads/
+sshkey:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - sshkey:
+      vars:
+        versions:
+        - 3.0.0
+        homepage: https://github.com/bensie/sshkey
+        use_ruby: ruby33
+        desc: SSH private/public key generator in Ruby
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: sshkey-3.0.0.gem
+        prefix: https://rubygems.org/downloads/
