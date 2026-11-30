@@ -585,3 +585,35 @@ openssl_ccm:
       assets:
       - name: openssl-ccm-1.3.0.gem
         prefix: https://rubygems.org/downloads/
+openvas_omp:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - openvas-omp:
+      vars:
+        versions:
+        - 0.0.4
+        homepage: http://github.com/kost/openvas-omp
+        use_ruby: ruby33
+        desc: Communicate with OpenVAS manager through OMP
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.rdoc LICENSE.txt"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: openvas-omp-0.0.4.gem
+        prefix: https://rubygems.org/downloads/
