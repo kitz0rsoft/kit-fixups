@@ -2188,3 +2188,35 @@ tzinfo_data:
       assets:
       - name: tzinfo-data-1.2026.6.gem
         prefix: https://rubygems.org/downloads/
+unix_crypt:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - unix-crypt:
+      vars:
+        versions:
+        - 1.3.2
+        homepage: https://github.com/mogest/unix-crypt
+        use_ruby: ruby33
+        desc: Performs the UNIX crypt(3) algorithm using DES, MD5, SHA256 or SHA512
+        license: 0BSD
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.rdoc LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: unix-crypt-1.3.2.gem
+        prefix: https://rubygems.org/downloads/
