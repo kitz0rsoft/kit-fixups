@@ -1158,3 +1158,47 @@ rex_arch:
       assets:
       - name: rex-arch-0.1.20.gem
         prefix: https://rubygems.org/downloads/
+rex_bin_tools:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - rex-bin_tools:
+      vars:
+        versions:
+        - 0.1.17
+        homepage: https://github.com/rapid7/rex-bin_tools
+        use_ruby: ruby33
+        desc: Ruby Exploitation(rex) Library containing a suite of binary reading
+          and manipulation tools
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE CODE_OF_CONDUCT.md"
+
+          RUBY_FAKEGEM_BINWRAP="msfbinscan msfelfscan msfmachscan msfpescan"
+
+
+          ruby_add_rdepend ">=dev-ruby/metasm-0
+
+          >=dev-ruby/rex-arch-0
+
+          >=dev-ruby/rex-struct2-0
+
+          >=dev-ruby/rex-text-0
+
+          >=dev-ruby/rex-core-0"
+
+          '
+      assets:
+      - name: rex-bin_tools-0.1.17.gem
+        prefix: https://rubygems.org/downloads/
