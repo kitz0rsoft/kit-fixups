@@ -826,3 +826,41 @@ pg:
       assets:
       - name: pg-1.7.0-x86_64-linux.gem
         prefix: https://rubygems.org/downloads/
+puma:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - puma:
+      vars:
+        versions:
+        - 8.0.2
+        homepage: https://puma.io
+        use_ruby: ruby33
+        desc: A Ruby/Rack web server built for parallelism.
+        license: BSD-3-Clause
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE History.md"
+
+          RUBY_FAKEGEM_BINWRAP="puma pumactl puma-wild"
+
+
+          RUBY_FAKEGEM_EXTENSIONS=( ext/puma_http11/extconf.rb )
+
+
+          ruby_add_rdepend ">=dev-ruby/nio4r-2.0 <dev-ruby/nio4r-3.0"
+
+          '
+      assets:
+      - name: puma-8.0.2.gem
+        prefix: https://rubygems.org/downloads/
