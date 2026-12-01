@@ -75,6 +75,10 @@ _ruby_implementation_depend() {
 			rubypn="dev-lang/ruby"
 			rubyslot=":3.2"
 			;;
+		ruby33)
+			rubypn="dev-lang/ruby"
+			rubyslot=":3.3"
+			;;
 		ree18)
 			rubypn="dev-lang/ruby-enterprise"
 			rubyslot=":1.8"
