@@ -1,0 +1,143 @@
+
+# Source: upstreaming/mark-unstable/updates/lisp-scheme-kit/dev-lisp/asdf:lisp-scheme-kit/autogen.kit.d/asdf.yml
+asdf:
+  generator: builtin-dirlisting
+  defaults:
+    template: ../../templates/simple.tmpl
+    category: dev-lisp
+    files_dir: asdf/files
+    dir:
+      url: 'http://common-lisp.net/project/asdf/archives/'
+      matcher: 'asdf-[0-9]+\.[0-9]+\.[0-9]+\.tar\.gz$'
+    transform:
+      - kind: string
+        match: 'asdf-'
+        replace: ''
+      - kind: string
+        match: '.tar.gz'
+        replace: ''
+    selector:
+      - '>=3.3'
+
+  packages:
+    - asdf:
+        vars:
+          desc: "ASDF is Another System Definition Facility for Common Lisp"
+          homepage: "http://common-lisp.net/project/asdf/"
+          license: "MIT"
+          inherit: "prefix common-lisp-3"
+          slot: "0/${PVR}"
+          keywords: "*"
+          iuse: "doc test"
+          restrict: "!test? ( test )"
+          depend: |
+            !dev-lisp/cl-asdf
+            !<dev-lisp/asdf-2.33-r3
+            doc? ( virtual/texi2dvi )
+            test? ( virtual/commonlisp )
+          pdepend: |
+            virtual/commonlisp
+            ~dev-lisp/uiop-${PV}
+          body: |
+            install_docs() {
+              (
+                cd doc || die
+                dodoc *.{html,css,ico,png} ${PN}.pdf
+                dodoc -r asdf
+              )
+
+              if has_version ">=dev-lisp/sbcl-1.4.0" ; then
+                (
+                  cd doc || die
+                  doinfo ${PN}.info
+                )
+              fi
+            }
+
+            src_compile() {
+              emake
+
+              use doc && emake -C doc
+            }
+
+            src_test() {
+              common-lisp-export-impl-args "$(common-lisp-find-lisp-impl)"
+
+              rm test/test-program.script || die
+
+              test/run-tests.sh ${CL_BINARY/--non-interactive/} || die
+            }
+
+            src_install() {
+              insinto "${CLSOURCEROOT}/${PN}"
+              doins -r build version.lisp-expr
+
+              dodoc README.md TODO
+              use doc && install_docs
+
+              insinto /etc/common-lisp
+              cd "${T}" || die
+              cp "${FILESDIR}"/gentoo-init.lisp "${FILESDIR}"/source-registry.conf . || die
+              eprefixify gentoo-init.lisp source-registry.conf
+              doins gentoo-init.lisp source-registry.conf
+            }
+
+# Source: upstreaming/mark-unstable/updates/lisp-scheme-kit/dev-lisp/hyperspec:lisp-scheme-kit/autogen.kit.d/hyperspec.yml
+hyperspec:
+  generator: builtin-dirlisting
+  defaults:
+    template: ../../templates/simple.tmpl
+    category: dev-lisp
+    dir:
+      url: 'https://www.lispworks.com/documentation/HyperSpec/'
+      matcher: 'HyperSpec-[0-9]+-[0-9]+\.tar\.gz$'
+    transform:
+      - kind: regex
+        match: 'HyperSpec-([0-9]+)-([0-9]+)\.tar\.gz$'
+        replace: '$1.$2'
+
+  packages:
+    - hyperspec:
+        vars:
+          desc: "Common Lisp ANSI-standard Hyperspec"
+          homepage: "http://www.lispworks.com/reference/HyperSpec/"
+          license: "HyperSpec"
+          slot: "0"
+          keywords: "amd64 ppc sparc x86 ~x86-fbsd"
+          s: "${WORKDIR}/"
+          body: |
+            src_install() {
+              dodir /usr/share/doc/${P}
+              cp -r HyperSpec* "${D}/usr/share/doc/${P}"
+              dosym /usr/share/doc/${P} /usr/share/doc/hyperspec
+            }
+
+# Source: upstreaming/mark-unstable/updates/lisp-scheme-kit/dev-lisp/uiop:lisp-scheme-kit/autogen.kit.d/uiop.yml
+uiop:
+  generator: builtin-dirlisting
+  defaults:
+    template: ../../templates/simple.tmpl
+    category: dev-lisp
+    dir:
+      url: 'http://common-lisp.net/project/asdf/archives/'
+      matcher: 'uiop-[0-9]+\.[0-9]+\.[0-9]+\.tar\.gz$'
+    transform:
+      - kind: string
+        match: 'uiop-'
+        replace: ''
+      - kind: string
+        match: '.tar.gz'
+        replace: ''
+    selector:
+      - '>=3.3'
+
+  packages:
+    - uiop:
+        vars:
+          desc: "UIOP is a portability layer spun off ASDF3"
+          homepage: "http://common-lisp.net/project/asdf/"
+          license: "MIT"
+          inherit: "common-lisp-3"
+          slot: "0"
+          keywords: "*"
+          rdepend: "~dev-lisp/asdf-${PV}"
