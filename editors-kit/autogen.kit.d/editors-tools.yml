@@ -1,0 +1,218 @@
+
+# Source: upstreaming/mark-unstable/updates/editors-kit/sys-apps/ed:editors-kit/autogen.kit.d/ed.yml
+ed:
+  generator: builtin-dirlisting
+  defaults:
+    template: ../../templates/simple.tmpl
+    category: sys-apps
+    dir:
+      url: 'https://ftp.gnu.org/gnu/ed/'
+      matcher: 'ed-[0-9]+(\.[0-9]+)+\.tar\.lz$'
+    transform:
+      - kind: string
+        match: 'ed-'
+        replace: ''
+      - kind: string
+        match: '.tar.lz'
+        replace: ''
+    selector:
+      - '>=1.0'
+
+  packages:
+    - ed:
+        vars:
+          desc: "Your basic line editor"
+          homepage: "https://www.gnu.org/software/ed/"
+          license: "GPL-3"
+          inherit: "toolchain-funcs"
+          slot: "0"
+          keywords: "*"
+          depend: |
+            sys-apps/texinfo
+            app-arch/lzip
+          body: |
+            src_configure() {
+              # Upstream configure script requires explicit compiler and flags.
+              econf \
+                CC="$(tc-getCC)" \
+                CFLAGS="${CFLAGS}" \
+                LDFLAGS="${CFLAGS} ${LDFLAGS}" \
+                CPPFLAGS="${CPPFLAGS}" \
+                --bindir="${EPREFIX}/bin"
+            }
+
+# Source: upstreaming/mark-unstable/updates/editors-kit/app-editors/nano:editors-kit/autogen.kit.d/nano.yml
+nano:
+  generator: builtin-dirlisting
+  defaults:
+    template: ../../templates/simple.tmpl
+    category: app-editors
+    dir:
+      url: 'https://www.nano-editor.org/dist/v8/'
+      matcher: 'nano-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.gz$'
+    transform:
+      - kind: string
+        match: 'nano-'
+        replace: ''
+      - kind: string
+        match: '.tar.gz'
+        replace: ''
+    selector:
+      - '>=8.0'
+
+  packages:
+    - nano:
+        vars:
+          desc: "GNU GPL'd Pico clone with more functionality"
+          homepage: "https://www.nano-editor.org/"
+          license: "GPL-3"
+          inherit: "flag-o-matic"
+          slot: "0"
+          keywords: "*"
+          iuse: "debug justify +magic minimal ncurses nls +spell static unicode"
+          rdepend: |
+            !static? (
+              sys-libs/ncurses:0=
+              sys-libs/ncurses:0=[static-libs(+)]
+              magic? ( sys-apps/file[static-libs(+)] )
+              nls? ( virtual/libintl )
+            )
+          depend: |
+            ${RDEPEND}
+            static? (
+              sys-libs/ncurses:0=
+              sys-libs/ncurses:0=[static-libs(+)]
+              magic? ( sys-apps/file[static-libs(+)] )
+              nls? ( virtual/libintl )
+            )
+          bdepend: |
+            nls? ( sys-devel/gettext )
+            virtual/pkgconfig
+          body: |
+            src_prepare() {
+              default
+            }
+
+            src_configure() {
+              use static && append-ldflags -static
+              local myconf=(
+                --bindir="${EPREFIX}"/bin
+                --htmldir=/trash
+                $(use_enable !minimal color)
+                $(use_enable !minimal multibuffer)
+                $(use_enable !minimal nanorc)
+                $(use_enable magic libmagic)
+                $(use_enable spell speller)
+                $(use_enable justify)
+                $(use_enable debug)
+                $(use_enable nls)
+                $(use_enable unicode utf8)
+                $(use_enable minimal tiny)
+              )
+              econf "${myconf[@]}"
+            }
+
+            src_install() {
+              default
+              # do not use ${ED} here; upstream install symlink breaks
+              rm -r "${D}"/trash || die
+
+              dodoc doc/sample.nanorc
+              docinto html
+              dodoc doc/faq.html
+              insinto /etc
+              newins doc/sample.nanorc nanorc
+              if ! use minimal ; then
+                sed -i \
+                  -e '/^# include /s:# *::' \
+                  "${ED}"/etc/nanorc || die
+              fi
+
+              dosym ../../bin/nano /usr/bin/nano
+            }
+
+# Source: upstreaming/mark-unstable/updates/editors-kit/dev-util/ctags:editors-kit/autogen.kit.d/ctags.yml
+ctags:
+  generator: builtin-github
+  defaults:
+    template: ../../templates/simple.tmpl
+    category: dev-util
+    github:
+      query: tags
+
+  packages:
+    - ctags:
+        github:
+          user: universal-ctags
+          repo: ctags
+          query: tags
+          match: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+        transform:
+          - kind: regex
+            match: '^v'
+            replace: ''
+        vars:
+          desc: "Exuberant Ctags creates tags files for code browsing in editors"
+          homepage: "https://ctags.io/ https://github.com/universal-ctags/ctags"
+          license: "GPL-2+"
+          inherit: "autotools"
+          slot: "0"
+          keywords: "*"
+          iuse: "json xml yaml"
+          cdepend: |
+            json? ( dev-libs/jansson )
+            xml? ( dev-libs/libxml2:2 )
+            yaml? ( dev-libs/libyaml )
+          rdepend: |
+            ${CDEPEND}
+            app-eselect/eselect-ctags
+          depend: |
+            ${CDEPEND}
+            dev-python/docutils
+            virtual/pkgconfig
+          s: '${WORKDIR}/ctags-${PV}'
+          body: |
+            post_src_unpack() {
+              local d
+              d=$(find "${WORKDIR}" -mindepth 1 -maxdepth 1 -type d \
+                -name 'universal-ctags-ctags-*' -print -quit) || die
+              [[ -n "$d" ]] || die "ctags source directory not found"
+              mv "$d" "${WORKDIR}/ctags-${PV}" || die
+              S="${WORKDIR}/ctags-${PV}"
+            }
+
+            src_prepare() {
+              default
+              eautoreconf
+            }
+
+            src_configure() {
+              econf \
+                $(use_enable json) \
+                $(use_enable xml) \
+                $(use_enable yaml) \
+                --disable-readlib \
+                --disable-etags \
+                --enable-tmpdir="${EPREFIX}"/tmp
+            }
+
+            src_install() {
+              emake prefix="${ED}"/usr mandir="${ED}"/usr/share/man install
+
+              # Avoid the namespace collision with X/Emacs-provided ctags.
+              mv "${ED}"/usr/bin/{ctags,exuberant-ctags} || die
+              mv "${ED}"/usr/share/man/man1/{ctags,exuberant-ctags}.1 || die
+            }
+
+            pkg_postinst() {
+              eselect ctags update
+
+              if [[ -z "$REPLACING_VERSIONS" ]]; then
+                elog "You can set the version to be started by /usr/bin/ctags through"
+                elog "the ctags eselect module. \"man ctags.eselect\" for details."
+              fi
+            }
+
+            pkg_postrm() {
+              eselect ctags update
+            }
