@@ -2439,3 +2439,35 @@ zeitwerk:
       assets:
       - name: zeitwerk-2.8.3.gem
         prefix: https://rubygems.org/downloads/
+hana:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - hana:
+      vars:
+        versions:
+        - 1.3.7
+        homepage: http://github.com/tenderlove/hana
+        use_ruby: ruby33
+        desc: Implementation of JSON Patch and JSON Pointer RFC
+        license: MIT
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md Manifest.txt"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+          '
+      assets:
+      - name: hana-1.3.7.gem
+        prefix: https://rubygems.org/downloads/
