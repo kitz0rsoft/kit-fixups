@@ -2370,3 +2370,40 @@ winrm:
       assets:
       - name: winrm-2.4.2.gem
         prefix: https://rubygems.org/downloads/
+xdr:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - xdr:
+      vars:
+        versions:
+        - 3.0.1
+        homepage: https://github.com/stellar/ruby-xdr
+        use_ruby: ruby33
+        desc: XDR Helper Library
+        license: Apache-2.0
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE.txt CHANGELOG.md"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/activesupport-5.2.0"
+
+          ruby_add_rdepend ">=dev-ruby/activemodel-5.2.0"
+
+          '
+      assets:
+      - name: xdr-3.0.1.gem
+        prefix: https://rubygems.org/downloads/
