@@ -2319,3 +2319,54 @@ windows_error:
       assets:
       - name: windows_error-0.1.6.gem
         prefix: https://rubygems.org/downloads/
+winrm:
+  generator: builtin-noop
+  template:
+    engine: helm
+  defaults:
+    category: dev-ruby
+    template: templates/simple.tmpl
+    use_ruby: ruby33
+  packages:
+  - winrm:
+      vars:
+        versions:
+        - 2.4.2
+        homepage: https://github.com/WinRb/WinRM
+        use_ruby: ruby33
+        desc: Ruby library for Windows Remote Management
+        license: Apache-2.0
+        slot: $(ver_cut 1-2)
+        inherit:
+        - ruby-fakegem
+        extra_envs:
+        - USE_RUBY="ruby33"
+        body: 'RUBY_FAKEGEM_RECIPE_TEST="none"
+
+          RUBY_FAKEGEM_EXTRADOC="README.md LICENSE"
+
+          RUBY_FAKEGEM_BINWRAP=""
+
+
+          ruby_add_rdepend ">=dev-ruby/base64-0.2.0"
+
+          ruby_add_rdepend ">=dev-ruby/builder-2.1.2"
+
+          ruby_add_rdepend ">=dev-ruby/gssapi-1.2.0"
+
+          ruby_add_rdepend ">=dev-ruby/gyoku-1.0.0"
+
+          ruby_add_rdepend ">=dev-ruby/httpclient-2.2.0"
+
+          ruby_add_rdepend ">=dev-ruby/logger-1.5.0"
+
+          ruby_add_rdepend ">=dev-ruby/nori-2.7.1"
+
+          ruby_add_rdepend ">=dev-ruby/rexml-3.0.0"
+
+          ruby_add_rdepend ">=dev-ruby/rubyntlm-0.6.3"
+
+          '
+      assets:
+      - name: winrm-2.4.2.gem
+        prefix: https://rubygems.org/downloads/
