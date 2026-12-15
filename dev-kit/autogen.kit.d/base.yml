@@ -2656,6 +2656,10 @@ cmocka:
   packages:
     - cmocka:
 
+# Surface checked 2026-12-15: upstream is gn.googlesource.com
+# (gitiles), which builtin-github/dirlisting do not cover and no
+# version feed exists; the pin stands as a documented exception.
+
 gn:
   generator: builtin-noop
   defaults:

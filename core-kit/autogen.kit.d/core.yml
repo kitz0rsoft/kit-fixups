@@ -2835,6 +2835,10 @@ app_arch_github:
             }
 
 
+# Surface checked 2026-12-15: homepage is a static fedorapeople
+# page with no listable dir or release API; the pin stands (no
+# kit-generator-covered surface; 2026-12-01 no-pin rule exception).
+
 pxz:
   generator: builtin-noop
 
