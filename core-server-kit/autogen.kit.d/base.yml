@@ -555,7 +555,7 @@ sssd:
           linux-info_pkg_setup
           python-single-r1_pkg_setup
           enewgroup sssd 547
-          enewuser sssd 547 /var/lib/sss /sbin/nologin sssd
+          enewuser sssd 547 -1 /dev/null sssd
         }
         src_prepare() {
           default
@@ -589,6 +589,9 @@ sssd:
           	-e '/^\s*test_iobuf[ \\]*$/d' \
           	Makefile.am \
           	|| die
+          # nsupdate realm probe parses /etc/resolv.conf; inside network-sandbox
+          # that parse can fail (unreadable file); probe with -C /dev/null only.
+          sed -i 's#echo realm |\$NSUPDATE#echo realm |$NSUPDATE -C /dev/null#' src/external/nsupdate.m4 || die
           eautoreconf
         }
 
